@@ -1,0 +1,48 @@
+// acest modul pregateste toate variantele de care avem nevoie in algoritmul Booth
+// practic generam M, 2M, -M si -2M
+module booth_datapath(
+    input  [7:0] M,
+    output [8:0] M_ext,
+    output [8:0] M2,
+    output [8:0] negM,
+    output [8:0] negM2
+);
+
+    // extindem cu semn de la 8 la 9 biti
+    assign M_ext[7:0] = M;
+    assign M_ext[8]   = M[7];
+
+    // 2M il obtinem prin shift la stanga
+    assign M2[0]   = 1'b0;
+    assign M2[8:1] = M_ext[7:0];
+
+    // pentru -M calculam complementul fata de 2
+    wire [7:0] inv_M;
+    wire [8:0] carry_negM;
+    wire [7:0] negM_low;
+
+    // mai intai inversam bitii lui M
+    invertor_8bit UUT1 (
+        .x(M),
+        .y(inv_M)
+    );
+
+    // apoi adaugam 1
+    rca_8bit UUT2 (
+        .x(inv_M),
+        .y(8'b00000000),
+        .cin(1'b1),
+        .z(negM_low),
+        .c(carry_negM)
+    );
+
+    // extindem si aici cu semn
+    assign negM[7:0] = negM_low;
+    assign negM[8]   = negM_low[7];
+
+    // -2M il obtinem din -M prin shift la stanga
+    assign negM2[0]   = 1'b0;
+    assign negM2[7:1] = negM[6:0];
+    assign negM2[8]   = negM[8];
+
+endmodule

@@ -1,0 +1,71 @@
+module add_sub_8bit(
+    input  [7:0] operand_x,
+    input  [7:0] operand_y,
+    input        operatie_add,
+    input        operatie_sub,
+    output [15:0] rezultat,
+    output [8:0] carry_out,
+    output       overflow
+);
+
+// semnal pentru scadere
+wire sub;
+
+// operand_y modificat daca facem scadere
+wire [7:0] y_final;
+
+// rezultat pe 8 biti de la adunator
+wire [7:0] rez8;
+
+// overflow separat pentru add si sub
+wire overflow_add;
+wire overflow_sub;
+
+
+// daca operatie_sub este 1 atunci facem scadere
+assign sub = operatie_sub;
+
+
+// la scadere folosim complement fata de 2
+// X - Y = X + (~Y + 1)
+//
+// daca sub = 1 inversam operand_y
+// daca sub = 0 ramane normal
+assign y_final = sub ? ~operand_y : operand_y;
+
+
+// adunatorul principal pe 8 biti
+// la scadere carry in este 1
+rca_8bit adder(
+    .x(operand_x),
+    .y(y_final),
+    .cin(sub),
+    .z(rez8),
+    .c(carry_out)
+);
+
+
+// extindem rezultatul la 16 biti
+// copiem bitul de semn pe partea de sus
+assign rezultat = {{8{rez8[7]}}, rez8};
+
+
+// overflow la adunare:
+// doua numere pozitive dau negativ
+// sau doua numere negative dau pozitiv
+assign overflow_add =
+       ( operand_x[7] &  operand_y[7] & ~rez8[7]) |
+       (~operand_x[7] & ~operand_y[7] &  rez8[7]);
+
+
+// overflow la scadere:
+// numere cu semne diferite si rezultat gresit
+assign overflow_sub =
+       ( operand_x[7] & ~operand_y[7] & ~rez8[7]) |
+       (~operand_x[7] &  operand_y[7] &  rez8[7]);
+
+
+// alegem overflow in functie de operatie
+assign overflow = sub ? overflow_sub : overflow_add;
+
+endmodule

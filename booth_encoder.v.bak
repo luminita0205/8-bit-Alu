@@ -1,0 +1,44 @@
+module booth_encoder(
+    input  [2:0] bits, // {Q[i+1], Q[i], Q[i-1]}
+    output [2:0] op
+);
+
+    // bits[2] = Q[i+1] (cel mai semnificativ din grup)
+    // bits[1] = Q[i]
+    // bits[0] = Q[i-1]
+
+    wire b2 = bits[2];
+    wire b1 = bits[1];
+    wire b0 = bits[0];
+
+    // Tabel Radix-4 Booth:
+    // b2 b1 b0 | operatie
+    //  0  0  0 |   0
+    //  0  0  1 |  +M
+    //  0  1  0 |  +M
+    //  0  1  1 | +2M
+    //  1  0  0 | -2M
+    //  1  0  1 |  -M
+    //  1  1  0 |  -M
+    //  1  1  1 |   0
+
+    // op[2] = semn negativ
+    // op[1] = foloseste 2M
+    // op[0] = foloseste 1M
+
+    wire zero_op    = (~b2 & ~b1 & ~b0) | (b2 & b1 & b0);
+    wire positive_1 = (~b2 & ~b1 & b0)  | (~b2 & b1 & ~b0);
+    wire positive_2 = (~b2 & b1 & b0);
+    wire negative_1 = (b2 & ~b1 & b0)   | (b2 & b1 & ~b0);
+    wire negative_2 = (b2 & ~b1 & ~b0);
+
+    // op[0] = 1 cand operatia e +M sau -M
+    assign op[0] = positive_1 | negative_1;
+
+    // op[1] = 1 cand operatia e +2M sau -2M
+    assign op[1] = positive_2 | negative_2;
+
+    // op[2] = 1 cand operatia e negativa
+    assign op[2] = negative_1 | negative_2;
+
+endmodule

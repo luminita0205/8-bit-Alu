@@ -1,0 +1,57 @@
+module add_sub_8bit(
+    input  [7:0] operand_x,
+    input  [7:0] operand_y,
+    input        operatie_add,
+    input        operatie_sub,
+    output [15:0] rezultat,
+    output [8:0]  carry_out,
+    output        overflow
+);
+    wire [7:0] y_inversat;
+    wire [7:0] y_selectat;
+    wire [7:0] rezultat_8bit;
+
+    // Inversam toti bitii lui Y (complement fata de 1)
+    // La scadere: x - y = x + (~y) + 1
+    invertor_8bit INV_Y (
+        .x(operand_y),
+        .y(y_inversat)
+    );
+
+    // sel=0 (ADD) ? iese a = operand_y normal
+    // sel=1 (SUB) ? iese b = y_inversat
+    mux_2to1 SELECT_Y (
+        .a(operand_y),
+        .b(y_inversat),
+        .sel(operatie_sub),
+        .out(y_selectat)
+    );
+
+    // cin=0 la ADD, cin=1 la SUB (completeaza complementul fata de 2)
+    // c[0]=cin, c[7]=carry intrat in bitul 7, c[8]=carry final
+    rca_8bit ADDER_MAIN (
+        .x(operand_x),
+        .y(y_selectat),
+        .cin(operatie_sub),
+        .z(rezultat_8bit),
+        .c(carry_out)
+    );
+
+    // Overflow ADUNARE:
+    // carry intrat in bitul de semn (c[7]) diferit de carry iesit (c[8])
+    wire overflow_add;
+    assign overflow_add = carry_out[7] ^ carry_out[8];
+
+    // Overflow SCADERE:
+    // X si Y au semne diferite SI rezultatul schimba semnul fata de X
+    wire overflow_sub;
+    assign overflow_sub = (operand_x[7] ^ operand_y[7]) &
+                          (rezultat_8bit[7] ^ operand_x[7]);
+
+    // Selectam overflow-ul corespunzator operatiei
+    assign overflow = operatie_sub ? overflow_sub : overflow_add;
+
+    // Extensie de semn de la 8 la 16 biti
+    assign rezultat = {{8{rezultat_8bit[7]}}, rezultat_8bit};
+
+endmodule

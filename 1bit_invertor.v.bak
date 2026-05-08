@@ -1,0 +1,9 @@
+//modul folosit pentru negarea unui bit
+module invertor_1bit(
+    input a,
+    output y
+);
+    //negam folosind xor 
+    assign y = a ^ 1'b1;
+
+endmodule

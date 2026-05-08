@@ -1,0 +1,39 @@
+module booth_selector(
+    input  [2:0] op,
+    input  [8:0] M,
+    input  [8:0] M2,
+    input  [8:0] negM,
+    input  [8:0] negM2,
+    output [8:0] out
+);
+
+    // Decodificare op (corespunde cu booth_encoder):
+    // Encoder produce:
+    //   op[2] = 1 daca operatia e negativa
+    //   op[1] = 1 daca operatia foloseste 2M
+    //   op[0] = 1 daca operatia foloseste 1M
+    //
+    // Coduri efective:
+    // op = 000 ->  0   (zero)
+    // op = 001 -> +M
+    // op = 010 -> +2M
+    // op = 101 -> -M   (op[2]=1, op[1]=0, op[0]=1)
+    // op = 110 -> -2M  (op[2]=1, op[1]=1, op[0]=0)
+    //
+    // FIX: sel_m2 cauta 110, nu 100 (bug anterior: ~op[1] in loc de op[1])
+
+    wire sel_p1 = (~op[2] & ~op[1] &  op[0]); // 001 -> +M
+    wire sel_p2 = (~op[2] &  op[1] & ~op[0]); // 010 -> +2M
+    wire sel_m1 = ( op[2] & ~op[1] &  op[0]); // 101 -> -M
+    wire sel_m2 = ( op[2] &  op[1] & ~op[0]); // 110 -> -2M  (FIX)
+    // 000 -> 0 (toate sel = 0, out = 0)
+
+    wire [8:0] part_p1 = {9{sel_p1}} & M;
+    wire [8:0] part_p2 = {9{sel_p2}} & M2;
+    wire [8:0] part_m1 = {9{sel_m1}} & negM;
+    wire [8:0] part_m2 = {9{sel_m2}} & negM2;
+
+    // Doar un singur sel va fi activ la un moment dat
+    assign out = part_p1 | part_p2 | part_m1 | part_m2;
+
+endmodule

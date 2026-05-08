@@ -1,0 +1,59 @@
+project open /home/alin/Desktop/ProiectCN/proiectCn1
+# Loading project proiectCn1
+do run
+#  testbench_simple.v counter.v restoring_divider.v register.v fac_cell.v 1bit_invertor.v 8bit_invertor.v 8bit_rca.v 8bit_adder_and_substractor.v result_register.v booth_encoder.v booth_datapath.v booth_selector.v 8bit_booth_multiplicator.v control_unit.v 8bit_alu.v mux2_to_1.v mux4_to_1.v 
+# tb_alu
+# Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+# Start time: 02:03:09 on Apr 19,2026
+# vlog -reportprogress 300 testbench_simple.v counter.v restoring_divider.v register.v fac_cell.v 1bit_invertor.v 8bit_invertor.v 8bit_rca.v 8bit_adder_and_substractor.v result_register.v booth_encoder.v booth_datapath.v booth_selector.v 8bit_booth_multiplicator.v control_unit.v 8bit_alu.v mux2_to_1.v mux4_to_1.v 
+# -- Compiling module tb_alu
+# -- Compiling module counter_8bit
+# -- Compiling module restoring_divider
+# -- Compiling module registru
+# -- Compiling module fac_cell
+# -- Compiling module invertor_1bit
+# -- Compiling module invertor_8bit
+# -- Compiling module rca_8bit
+# -- Compiling module add_sub_8bit
+# -- Compiling module result_register
+# -- Compiling module booth_encoder
+# -- Compiling module booth_datapath
+# -- Compiling module booth_selector
+# -- Compiling module booth_multiplier_radix4
+# -- Compiling module control_unit
+# -- Compiling module alu
+# -- Compiling module mux_2to1
+# -- Compiling module mux_4to1
+# 
+# Top level modules:
+# 	tb_alu
+# 	mux_4to1
+# End time: 02:03:09 on Apr 19,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" tb_alu 
+# Start time: 02:03:09 on Apr 19,2026
+# Loading work.tb_alu
+# Loading work.alu
+# Loading work.registru
+# Loading work.control_unit
+# Loading work.add_sub_8bit
+# Loading work.rca_8bit
+# Loading work.fac_cell
+# Loading work.booth_multiplier_radix4
+# Loading work.counter_8bit
+# Loading work.mux_2to1
+# Loading work.invertor_1bit
+# Loading work.booth_encoder
+# Loading work.booth_datapath
+# Loading work.invertor_8bit
+# Loading work.booth_selector
+# Loading work.restoring_divider
+# Loading work.result_register
+# ====================================
+#  TEST SIMPLU ALU 
+# ====================================
+# ADD | X=-8 Y=3 REZ=-5 OVF=0
+# Break key hit
+# Simulation stop requested.
+# End time: 02:04:08 on Apr 19,2026, Elapsed time: 0:00:59
+# Errors: 0, Warnings: 3

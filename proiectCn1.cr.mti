@@ -1,0 +1,71 @@
+/home/alin/Desktop/ProiectCN/booth_encoder.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/booth_encoder.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module booth_encoder
+
+Top level modules:
+	booth_encoder
+
+} {} {}} /home/alin/Desktop/ProiectCN/restoring_divider.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/restoring_divider.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module restoring_divider
+
+Top level modules:
+	restoring_divider
+
+} {} {}} /home/alin/Desktop/ProiectCN/mux4_to_1.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/mux4_to_1.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module mux_4to1
+
+Top level modules:
+	mux_4to1
+
+} {} {}} /home/alin/Desktop/ProiectCN/counter.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/counter.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module counter_8bit
+
+Top level modules:
+	counter_8bit
+
+} {} {}} /home/alin/Desktop/ProiectCN/8bit_rca.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/8bit_rca.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module rca_8bit
+
+Top level modules:
+	rca_8bit
+
+} {} {}} /home/alin/Desktop/ProiectCN/1bit_invertor.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/1bit_invertor.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module invertor_1bit
+
+Top level modules:
+	invertor_1bit
+
+} {} {}} /home/alin/Desktop/ProiectCN/booth_selector.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/booth_selector.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module booth_selector
+
+Top level modules:
+	booth_selector
+
+} {} {}} /home/alin/Desktop/ProiectCN/fac_cell.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/fac_cell.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module fac_cell
+
+Top level modules:
+	fac_cell
+
+} {} {}} /home/alin/Desktop/ProiectCN/register.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/register.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module registru
+
+Top level modules:
+	registru
+
+} {} {}} /home/alin/Desktop/ProiectCN/booth_datapath.v {1 {vlog -work work -stats=none /home/alin/Desktop/ProiectCN/booth_datapath.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2021.1 Compiler 2021.02 Feb  2 2021
+-- Compiling module booth_datapath
+
+Top level modules:
+	booth_datapath
+
+} {} {}}

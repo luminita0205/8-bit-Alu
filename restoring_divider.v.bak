@@ -1,0 +1,44 @@
+module add_sub_8bit(
+    input  [7:0] x,
+    input  [7:0] y,
+    input        add,
+    input        sub,
+    output [15:0] z,
+    output [8:0] c,
+    output       overflow
+);
+
+    wire [7:0] y_inv;
+    wire [7:0] y_sel;
+    wire [7:0] z_int;
+
+    // inversare bit cu bit pentru operatie de scadere
+    invertor_8bit UUT1 (
+        .x(y),
+        .y(y_inv)
+    );
+
+    // daca sub=1 => folosim ~y, daca nu => y
+    assign y_sel = sub ? y_inv : y;
+
+    // adunatorul principal:
+    // ADD : x + y + 0
+    // SUB : x + ~y + 1
+    rca_8bit UUT2 (
+        .x(x),
+        .y(y_sel),
+        .cin(sub),
+        .z(z_int),
+        .c(c)
+    );
+
+    // overflow corect pentru numere signed pe 8 biti
+    assign overflow =
+        add ? ((~(x[7] ^ y[7])) & (z_int[7] ^ x[7])) :
+        sub ? ((x[7] ^ y[7]) & (z_int[7] ^ x[7])) :
+        1'b0;
+
+    // extensie de semn la 16 biti
+    assign z = {{8{z_int[7]}}, z_int};
+
+endmodule

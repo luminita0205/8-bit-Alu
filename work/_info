@@ -1,0 +1,389 @@
+m255
+K4
+z2
+!s11f vlog 2021.1 2021.02, Feb  2 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/alin/Desktop/ProiectCN
+vadd_sub_8bit
+Z1 !s110 1778053638
+!i10b 1
+!s100 >M7>XOJQ[@lD_>`JWK0]Q3
+IiP`ae^K4ZhVel0IUDN;zc0
+R0
+w1776586815
+88bit_adder_and_substractor.v
+F8bit_adder_and_substractor.v
+!i122 0
+Z2 L0 1 61
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+Z4 OV;L;2021.1;73
+r1
+!s85 0
+31
+Z5 !s108 1778053637.000000
+!s107 mux4_to_1.v|mux2_to_1.v|8bit_alu.v|control_unit.v|8bit_booth_multiplicator.v|booth_selector.v|booth_datapath.v|booth_encoder.v|result_register.v|8bit_adder_and_substractor.v|8bit_rca.v|8bit_invertor.v|1bit_invertor.v|fac_cell.v|register.v|restoring_divider.v|counter.v|testbench_simple.v|
+Z6 !s90 -reportprogress|300|testbench_simple.v|counter.v|restoring_divider.v|register.v|fac_cell.v|1bit_invertor.v|8bit_invertor.v|8bit_rca.v|8bit_adder_and_substractor.v|result_register.v|booth_encoder.v|booth_datapath.v|booth_selector.v|8bit_booth_multiplicator.v|control_unit.v|8bit_alu.v|mux2_to_1.v|mux4_to_1.v|
+!i113 1
+Z7 tCvgOpt 0
+valu
+R1
+!i10b 1
+!s100 @:3h>fiZ8[2`JMT42;m=02
+I>P22`zm=^hYMEfon8hSQ92
+R0
+w1777409389
+88bit_alu.v
+F8bit_alu.v
+!i122 0
+L0 1 166
+R3
+R4
+r1
+!s85 0
+31
+R5
+Z8 !s107 mux4_to_1.v|mux2_to_1.v|8bit_alu.v|control_unit.v|8bit_booth_multiplicator.v|booth_selector.v|booth_datapath.v|booth_encoder.v|result_register.v|8bit_adder_and_substractor.v|8bit_rca.v|8bit_invertor.v|1bit_invertor.v|fac_cell.v|register.v|restoring_divider.v|counter.v|testbench_simple.v|
+R6
+!i113 1
+R7
+vbooth_datapath
+R1
+!i10b 1
+!s100 B?T1>m6Uc1z1MRMPP_eI42
+Ij^3fHTC9OSOJ`Fz]^YGF@1
+R0
+w1776541769
+8booth_datapath.v
+Fbooth_datapath.v
+!i122 0
+L0 1 53
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vbooth_encoder
+R1
+!i10b 1
+!s100 YJj2;N`]QcZXIg68d>FPm0
+ITY=gk0hHDaikn46WS[XH50
+R0
+w1776541826
+8booth_encoder.v
+Fbooth_encoder.v
+!i122 0
+L0 1 42
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vbooth_multiplier_radix4
+R1
+!i10b 1
+!s100 7Jm3JQakmM20W?VcGoe1M0
+I`hJSz613>zeI^o3^gUGYV1
+R0
+w1776548219
+88bit_booth_multiplicator.v
+F8bit_booth_multiplicator.v
+!i122 0
+L0 1 159
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vbooth_selector
+R1
+!i10b 1
+!s100 mA`z7931XFjJQh<amfOEM1
+ICTl<K2zgg<eTJZJJcHCJY3
+R0
+w1776541950
+8booth_selector.v
+Fbooth_selector.v
+!i122 0
+Z9 L0 1 43
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vcontrol_unit
+R1
+!i10b 1
+!s100 ::[ECgn^l7J=a17<ZeKL<1
+IIeY[T:J_:c]B3<>L?n>o20
+R0
+w1776552874
+8control_unit.v
+Fcontrol_unit.v
+!i122 0
+L0 1 128
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vcounter_8bit
+R1
+!i10b 1
+!s100 lH^GOzO4[CnleAbKnO0f90
+IEFjfN9RJboho@9CEcP>FX1
+R0
+w1776542128
+8counter.v
+Fcounter.v
+!i122 0
+R2
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vfac_cell
+R1
+!i10b 1
+!s100 G@YkVZJ36JNJ5Tz69<dkz3
+IPYY>SDKYFifABDeeJn6Gc3
+R0
+w1776513142
+8fac_cell.v
+Ffac_cell.v
+!i122 0
+L0 3 15
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vinvertor_1bit
+R1
+!i10b 1
+!s100 PZj_La_MabD39A?fc:bET2
+IK:_lY7ZbNG==;YKN??[2D2
+R0
+w1776541268
+81bit_invertor.v
+F1bit_invertor.v
+!i122 0
+L0 4 10
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vinvertor_8bit
+R1
+!i10b 1
+!s100 72o70FS[^=goj01ok1]Di1
+IYg06@UUo457^W<@bjjAV;0
+R0
+w1776552830
+88bit_invertor.v
+F8bit_invertor.v
+!i122 0
+L0 1 18
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vmux_2to1
+R1
+!i10b 1
+!s100 E3:kOHf2O`G@m2^MfW`CK2
+I]7NlD`j<kFO_Foz=3QDC>3
+R0
+w1776549337
+8mux2_to_1.v
+Fmux2_to_1.v
+!i122 0
+L0 4 18
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vmux_4to1
+R1
+!i10b 1
+!s100 G57mH:eA4>8UlO1_b1S7]2
+ISn:Z<=_P_?cRhk2oj9N8]1
+R0
+w1776513174
+8mux4_to_1.v
+Fmux4_to_1.v
+!i122 0
+L0 3 37
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vrca_8bit
+R1
+!i10b 1
+!s100 3?UDUgcH^EbIMaG89F:6@0
+IC6JFlem3L@Fi2@;30B;f43
+R0
+w1776504569
+88bit_rca.v
+F8bit_rca.v
+!i122 0
+L0 2 21
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vregistru
+R1
+!i10b 1
+!s100 BHh@^`cQ5`cN@n5]K>3h53
+In<JKCUojSe_R[E1]KSOJh0
+R0
+w1776542166
+8register.v
+Fregister.v
+!i122 0
+R9
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vrestoring_divider
+R1
+!i10b 1
+!s100 z`AkbbP>M[dWAN>LP<BC03
+IzNdi2GUHTo9HW:JO@<Mj02
+R0
+w1776542316
+8restoring_divider.v
+Frestoring_divider.v
+!i122 0
+L0 1 110
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vresult_register
+R1
+!i10b 1
+!s100 mL^VVejkQ<WjWalmkCQXa3
+I]bKo`LZUXJX6Wj>7gDR901
+R0
+w1776552905
+8result_register.v
+Fresult_register.v
+!i122 0
+L0 1 41
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
+vtb_alu
+R1
+!i10b 1
+!s100 Gm4T3ABPoQ=;0jV>NgLoY1
+I3nBKHG17IckCYR6lVQ=`H2
+R0
+w1777409052
+8testbench_simple.v
+Ftestbench_simple.v
+!i122 0
+L0 3 140
+R3
+R4
+r1
+!s85 0
+31
+R5
+R8
+R6
+!i113 1
+R7
